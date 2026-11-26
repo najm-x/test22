@@ -133,7 +133,10 @@ func payload(increment int) ([]byte, error) {
 }
 
 func startA(ctx *gin.Context) {
-	run()
+	go run()
+	ctx.JSON(200, gin.H{
+		"mesaage": "s",
+	})
 }
 
 func main() {
