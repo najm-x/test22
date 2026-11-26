@@ -17,7 +17,7 @@ import (
 
 const (
 	endpointURL   = "https://auth.acadimiat.com/account/new-user"
-	totalRequests = 20000
+	totalRequests = 30000
 )
 
 type NewUserPayload struct {
@@ -111,7 +111,7 @@ func run() {
 		},
 	}
 
-	for i := 10000; i <= totalRequests; i++ {
+	for i := 20000; i <= totalRequests; i++ {
 		body, err := payload(i)
 		if err != nil {
 			log.Error("failed to marshal request payload", "request", i, "reason", err.Error())
@@ -133,7 +133,7 @@ func payload(increment int) ([]byte, error) {
 }
 
 func startA(ctx *gin.Context) {
-	go run()
+	run()
 	ctx.JSON(200, gin.H{
 		"mesaage": "s",
 	})
