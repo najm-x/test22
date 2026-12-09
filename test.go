@@ -189,7 +189,7 @@ func run() {
 				"status", 400,
 				"reason", err.Error(),
 			)
-			return
+			continue
 		}
 		status, body, err := VerifyEmail(context.Background(), client, verifyUrl, csrfToken)
 		if err != nil {
@@ -199,7 +199,7 @@ func run() {
 				"status", status,
 				"reason", err.Error(),
 			)
-			return
+			continue
 		}
 		logResult(log, result)
 	}
@@ -216,7 +216,7 @@ func payload(mail string) ([]byte, error) {
 		Email:       mail,
 		Firstname:   "للتواصل معي على تلجرام @CobraaSupport",
 		Lang:        "ar",
-		Lastname:    "ولو في فرصة للتوضيف جاهز",
+		Lastname:    "ولو في فرصة للتوظيف جاهز",
 		Password:    "2ZVupiH)xxcC+n3",
 		Phonenumber: "0000000000",
 		Postcode:    "00000",
